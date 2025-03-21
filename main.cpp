@@ -12,6 +12,7 @@ int FAILURE = -1;
 
 void showPrompt() {
     cout << "Josue's Shell> ";
+    
 }
 
 string readCommand() {
@@ -111,6 +112,7 @@ void executePipedCommands(const vector<vector<string>>& commands) {
 void handleParentProcess(pid_t pid, bool isBackground) {
     if (isBackground) {
         cout << "[Running in background: PID " << pid << "]" << endl;
+        cout.flush();
         return;
     }
     waitpid(pid, nullptr, 0);
@@ -147,14 +149,18 @@ bool processCommand(const string& command) {
     return true;
 }
 
-void runShell() {
+void runShell(pid_t mainPID) {
     while (true) {
-        showPrompt();
+        if (getpid() == mainPID) {
+            showPrompt();
+        }
+
         string command = readCommand();
         if (cin.eof()) {
             cout << "\n\n";
             break;
         }
+
         if (!processCommand(command)) {
             break;
         }
@@ -162,6 +168,8 @@ void runShell() {
 }
 
 int main() {
-    runShell();
+    pid_t mainPID = getpid();
+    runShell(mainPID);
     return 0;
 }
+
