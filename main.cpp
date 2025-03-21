@@ -1,12 +1,3 @@
-
-#include "shell.h"
-
-int main() {
-    runShell();
-    return 0;
-}
-
-/*
 #include <iostream>
 #include <string>
 #include <vector>
@@ -49,6 +40,16 @@ bool isBackgroundCommand(vector<string>& args) {
     return false;
 }
 
+vector<vector<string>> splitPipedCommands(const string& command) {
+    vector<vector<string>> commands;
+    stringstream ss(command);
+    string segment;
+    while (getline(ss, segment, '|')) {
+        commands.push_back(tokenizeCommand(segment));
+    }
+    return commands;
+}
+
 vector<char*> convertArgsToExecFormat(const vector<string>& args) {
     vector<char*> execArgs;
     for (const auto& arg : args) {
@@ -66,7 +67,45 @@ void executeChildProcess(const vector<string>& args) {
         perror("Error executing command");
         exit(EXIT_FAILURE);
     }
-    
+}
+
+void executePipedCommands(const vector<vector<string>>& commands) {
+    int numPipes = commands.size() - 1;
+    vector<int> pipes(2 * numPipes);
+
+    for (int i = 0; i < numPipes; i++) {
+        if (pipe(pipes.data() + i * 2) == FAILURE) {
+            perror("pipe error");
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    for (size_t i = 0; i < commands.size(); i++) {
+        pid_t pid = fork();
+        if (pid == FAILURE) {
+            perror("fork error");
+            exit(EXIT_FAILURE);
+        }
+        if (pid == 0) {
+            if (i > 0) {
+                dup2(pipes[(i - 1) * 2], STDIN_FILENO);
+            }
+            if (i < numPipes) {
+                dup2(pipes[i * 2 + 1], STDOUT_FILENO);
+            }
+            for (int j = 0; j < 2 * numPipes; j++) {
+                close(pipes[j]);
+            }
+            executeChildProcess(commands[i]);
+        }
+    }
+
+    for (int j = 0; j < 2 * numPipes; j++) {
+        close(pipes[j]);
+    }
+    for (size_t i = 0; i < commands.size(); i++) {
+        wait(nullptr);
+    }
 }
 
 void handleParentProcess(pid_t pid, bool isBackground) {
@@ -92,15 +131,19 @@ void executeCommand(const vector<string>& args, bool isBackground) {
     handleParentProcess(pid, isBackground);
 }
 
+
 bool processCommand(const string& command) {
     if (command == "exit") return false;
 
-    vector<string> args = tokenizeCommand(command);
-    bool isBackground = isBackgroundCommand(args);
-
-    if (args.empty()) return true;
-
-    executeCommand(args, isBackground);
+    vector<vector<string>> pipedCommands = splitPipedCommands(command);
+    if (pipedCommands.size() > 1) {
+        executePipedCommands(pipedCommands);
+    } else {
+        vector<string> args = pipedCommands[0];
+        bool isBackground = isBackgroundCommand(args);
+        if (args.empty()) return true;
+        executeCommand(args, isBackground);
+    }
     return true;
 }
 
@@ -108,15 +151,13 @@ void runShell() {
     while (true) {
         showPrompt();
         string command = readCommand();
-
         if (cin.eof()) {
             cout << "\n\n";
             break;
         }
-
-        if (!processCommand(command)){
+        if (!processCommand(command)) {
             break;
-        } 
+        }
     }
 }
 
@@ -124,5 +165,3 @@ int main() {
     runShell();
     return 0;
 }
-
-*/
