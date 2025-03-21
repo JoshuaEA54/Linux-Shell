@@ -20,24 +20,6 @@ string readCommand() {
     return input;
 }
 
-/*pair<vector<string>, bool> parseCommand(const string& command) {
-    vector<string> args;
-    stringstream ss(command);
-    string word;
-    bool isBackground = false;
-
-    while (ss >> word) {
-        args.push_back(word);
-    }
-
-    if (!args.empty() && args.back() == "&") {
-        isBackground = true;
-        args.pop_back();
-    }
-
-    return {args, isBackground};
-}*/
-
 vector<string> tokenizeCommand(const string& command) {
     vector<string> args;
     stringstream ss(command);
@@ -106,7 +88,7 @@ bool processCommand(const string& command) {
 
     vector<string> args = tokenizeCommand(command);
     bool isBackground = isBackgroundCommand(args);
-    
+
     if (args.empty()) return true;
 
     executeCommand(args, isBackground);
