@@ -1,3 +1,12 @@
+
+#include "shell.h"
+
+int main() {
+    runShell();
+    return 0;
+}
+
+/*
 #include <iostream>
 #include <string>
 #include <vector>
@@ -115,3 +124,5 @@ int main() {
     runShell();
     return 0;
 }
+
+*/
