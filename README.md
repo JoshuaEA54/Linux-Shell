@@ -1,37 +1,52 @@
-# Project: Linux Shell  
+# Project: Linux Shell
 
-This project consists of implementing a **Shell in Linux** developed in **C/C++**, capable of executing user commands in separate processes.  
+This project implements a basic **Linux Shell** in **C/C++**, capable of executing user commands with support for background processing and inter-process communication via pipes.
 
-## ✨ Features  
-✔️ **Command execution** like a standard terminal  
-✔️ **Support for background processes** (`&`)  
-✔️ **Redirection with pipes** (`|`) for inter-process communication  
-✔️ **Command history** (up to 10 entries) with retrieval via:  
-   - Up/Down arrow keys (`↑` / `↓`)  
-   - Commands with `!N` (example: `!3` executes the third command in history)  
-✔️ **Error handling** for invalid commands or empty history  
-✔️ **Installation as the default Shell** in Linux  
 
-## 🚀 Technologies  
-- **Language:** C/C++  
-- **System calls:** `fork()`, `exec()`, `wait()`, `pipe()`  
-- **Operating System:** Linux  
+## ✨ Features
+- Command execution similar to a standard terminal
+- Support for background processes (`&`)
+- Pipe redirection (`|`) for communication between commands
 
-## 📌 Installation and Usage  
-1. Clone the repository  
-   ```bash
-   git clone https://github.com/user/linux-shell-project.git
-   cd linux-shell-project
-   ```  
-2. Compile the code  
-   ```bash
-   make
-   ```  
-3. Run the Shell  
-   ```bash
-   ./my_shell
-   ```  
-4. Set it as the default Shell:  
-   ```bash
-   chsh -s /path/to/my_shell
-   ```  
+
+## 🚀 Technologies
+- Language: C/C++
+- System calls: `fork()`, `exec()`, `wait()`, `pipe()`
+- Build system: `Makefile`
+
+
+## 📦 Installation and Usage
+
+1. Clone the repository:
+```bash
+git clone https://github.com/user/linux-shell-project.git
+cd linux-shell-project
+```
+
+2. Compile the project using Make:
+```bash
+make
+```
+
+3. Run the Shell:
+```bash
+./bin/shell
+```
+
+
+## 🧹 Clean Build Files
+```bash
+make clean
+```
+
+
+## 🆘 Help
+```bash
+make help
+```
+
+
+## 📌 Notes
+- The compiled executable (`bin/shell`) is not pushed to the repository.
+- Requires `g++` and `make` installed on the system.
+
