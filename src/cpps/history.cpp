@@ -4,7 +4,7 @@
 static std::string history[HISTORY_SIZE];
 static int start = 0;
 static int count = 0;
-static int totalCount = 0;
+int totalCount = 0;
 
 void addCommandToHistory(const std::string& command) {
     int pos = (start + count) % HISTORY_SIZE;
@@ -23,6 +23,15 @@ bool getCommandFromHistory(int index, std::string& outCommand) {
         return false;
     }
     int pos = (start + (index - firstNumber)) % HISTORY_SIZE;
+    outCommand = history[pos];
+    return true;
+}
+
+bool getRecentCommand(int relativeIndex, std::string& outCommand) {
+    if (relativeIndex < 0 || relativeIndex >= count) {
+        return false;
+    }
+    int pos = (start + (count - 1 - relativeIndex)) % HISTORY_SIZE;
     outCommand = history[pos];
     return true;
 }
