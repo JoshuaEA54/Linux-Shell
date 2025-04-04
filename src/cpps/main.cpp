@@ -2,8 +2,9 @@
 
 #include <unistd.h>
 
-int main() {
+int main(int argc, char* argv[]) {
     pid_t mainPID = getpid();
     runShell(mainPID);
     return 0;
 }
+
