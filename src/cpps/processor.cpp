@@ -59,6 +59,8 @@ bool processCommand(const string& commandInput) {
         return true;
     }
 
+    if (commandInput.empty()) return true;
+
     string command = commandInput;
     if (isHistoryReference(command)) {
         if (!retrieveCommandFromHistory(command, command)) {
