@@ -5,13 +5,7 @@
 #include <iostream>
 
 
-int main(int argc, char* argv[]) {
-
-    if (!isatty(STDIN_FILENO)) {
-        std::cerr << "Error: This shell must be run in an interactive terminal.\n";
-        exit(1);
-    }    
-
+int main(int argc, char* argv[]) {    
     pid_t mainPID = getpid();
     runShell(mainPID);
     return 0;
