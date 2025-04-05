@@ -45,12 +45,12 @@ nano ~/.bashrc
 2. Add this at the bottom:
 ```bash
 if [ -t 1 ] && [ "$SHLVL" -eq 1 ]; then
-    exec /absolute/path/to/bin/shell
+    /absolute/path/to/bin/shell
 fi
 ```
 ✅ Replace with your actual path. Example:
 ```bash
-exec /home/joshua/Documentos/UNA/2025/Sistemas-Operativos/Proyecto1/Linux-Shell/bin/shell
+/home/joshua/Documentos/UNA/2025/Sistemas-Operativos/Proyecto1/Linux-Shell/bin/shell
 ```
 
 3. Save and close. Your shell will now launch automatically in terminal sessions.
@@ -69,15 +69,6 @@ If it closes the terminal, open a new one and Bash will launch.
 ### Option 2: Use `bash` manually from within the shell
 ```bash
 /bin/bash
-```
-
-Then, type:
-```bash
-echo $0
-```
-It should return:
-```
-bash
 ```
 
 ---
