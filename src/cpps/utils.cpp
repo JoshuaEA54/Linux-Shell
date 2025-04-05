@@ -43,6 +43,12 @@ string readCommand() {
         if (ch == '\n') {
             cout << endl;
             break;
+        } else if (ch == 127 || ch == 8) { // Soporte para Backspace
+            if (!input.empty()) {
+                input.pop_back();
+                cout << "\b \b" << flush;
+            }
+            continue;
         } else if (ch == '\033') {  // Código de escape
             char seq[2];
             if (read(STDIN_FILENO, &seq[0], 1) <= 0) break;
