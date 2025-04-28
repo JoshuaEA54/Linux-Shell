@@ -3,7 +3,7 @@
 
 static std::string history[HISTORY_SIZE];
 static int start = 0;
-static int count = 0;
+int count = 0;
 int totalCount = 0;
 
 void addCommandToHistory(const std::string& command) {

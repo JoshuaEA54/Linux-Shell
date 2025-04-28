@@ -5,6 +5,7 @@
 
 const int HISTORY_SIZE = 10;
 extern int totalCount;
+extern int count;
 
 void addCommandToHistory(const std::string& command);
 bool getCommandFromHistory(int index, std::string& outCommand);
