@@ -9,7 +9,12 @@
 using namespace std;
 
 void showPrompt() {
-    cout << "Josue's Shell> ";
+    char cwd[4096];
+    if (getcwd(cwd, sizeof(cwd)) != nullptr) {
+        cout << "BJ: " << cwd << "> ";
+    } else {
+        cout << "BJ: unknown> ";
+    }
     cout.flush();
 }
 
@@ -32,6 +37,14 @@ string readCommand() {
     string input;
     int historyIndex = -1;
     char ch;
+
+    char cwd[4096];
+        string currentPrompt;
+    if (getcwd(cwd, sizeof(cwd)) != nullptr) {
+        currentPrompt = string("BJ: ") + cwd + "> ";
+    } else {
+        currentPrompt = "BJ: unknown> ";
+    }
 
     while (true) {
         ssize_t result = read(STDIN_FILENO, &ch, 1);
@@ -57,21 +70,24 @@ string readCommand() {
             if (seq[0] == '[') {
                 string command;
                 if (seq[1] == 'A') {  // Flecha arriba
-                    if (historyIndex < HISTORY_SIZE - 1) historyIndex++;
-                    if (getCommandFromHistory(totalCount - historyIndex, command)) {
-                        input = command;
-                        cout << "\r\33[2KJosue's Shell> " << input << flush;
+                    if (historyIndex + 1 < count) {
+                        historyIndex++;
+                        if (getRecentCommand(historyIndex, command)) {
+                            input = command;
+                            cout << "\r\33[2K" << currentPrompt << input << flush;
+                        }
                     }
                 } else if (seq[1] == 'B') {  // Flecha abajo
                     if (historyIndex > 0) {
                         historyIndex--;
-                        if (getCommandFromHistory(totalCount - historyIndex, command)) {
+                        if (getRecentCommand(historyIndex, command)) {
                             input = command;
-                            cout << "\r\33[2KJosue's Shell> " << input << flush;
+                            cout << "\r\33[2K" << currentPrompt << input << flush;
                         }
                     } else {
+                        historyIndex = -1;
                         input.clear();
-                        cout << "\r\33[2KJosue's Shell> " << flush;
+                        cout << "\r\33[2K" << currentPrompt << flush;
                     }
                 }
             }
@@ -84,9 +100,6 @@ string readCommand() {
     tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
     return input;
 }
-
-
-
 
 void handleParentProcess(pid_t pid, bool isBackground) {
     if (isBackground) {
