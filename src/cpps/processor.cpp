@@ -36,6 +36,51 @@ bool retrieveCommandFromHistory(const string& historyRef, string& outCommand) {
     return true;
 }
 
+#include <unistd.h>
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+string previousDirectory;
+
+bool handleCdCommand(const vector<string>& args) {
+    string targetDirectory;
+
+    if (args.size() == 1 || args[1] == "~") {
+        const char* home = getenv("HOME");
+        if (home) {
+            targetDirectory = home;
+        } else {
+            cerr << "cd: HOME not set" << endl;
+            return true;
+        }
+    } else if (args[1] == "-") {
+        if (previousDirectory.empty()) {
+            cerr << "cd: OLDPWD not set" << endl;
+            return true;
+        }
+        targetDirectory = previousDirectory;
+        cout << previousDirectory << endl;
+    } else {
+        targetDirectory = args[1];
+    }
+
+    char currentPath[4096];
+    if (getcwd(currentPath, sizeof(currentPath)) == nullptr) {
+        perror("getcwd error");
+        return true;
+    }
+    previousDirectory = currentPath;
+
+    if (chdir(targetDirectory.c_str()) != 0) {
+        perror("cd error");
+    }
+
+    return true;
+}
+
+
 void handleCommandExecution(const string& command) {
     vector<vector<string>> pipedCommands = splitPipedCommands(command);
     if (pipedCommands.size() > 1) {
@@ -44,7 +89,11 @@ void handleCommandExecution(const string& command) {
         vector<string> args = pipedCommands[0];
         bool isBackground = isBackgroundCommand(args);
         if (!args.empty()) {
-            executeCommand(args, isBackground);
+            if (args[0] == "cd") {
+                handleCdCommand(args);
+            } else {
+                executeCommand(args, isBackground);
+            }
         }
     }
 }
