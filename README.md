@@ -92,3 +92,8 @@ make help
 ---
 
 ✅ Project fulfills all requested features in the official assignment, including history navigation, command re-execution, and secure integration.
+
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
