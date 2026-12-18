@@ -50,7 +50,7 @@ fi
 ```
 ✅ Replace with your actual path. Example:
 ```bash
-/home/joshua/Documentos/UNA/2025/Sistemas-Operativos/Proyecto1/Linux-Shell/bin/shell
+/home/user/Linux-Shell/bin/shell
 ```
 
 3. Save and close. Your shell will now launch automatically in terminal sessions.
@@ -91,7 +91,6 @@ make help
 
 ---
 
-✅ Project fulfills all requested features in the official assignment, including history navigation, command re-execution, and secure integration.
 
 
 ## 📄 License
